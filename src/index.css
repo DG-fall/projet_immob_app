@@ -1,0 +1,304 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* FITAL-IMMO Teal/Ivory brand tokens (all HSL) */
+    /* Brand teal scale (approx from #0B6E7D) */
+    --brand-50: 189 60% 95%;
+    --brand-100: 189 55% 88%;
+    --brand-200: 189 50% 74%;
+    --brand-300: 189 55% 60%;
+    --brand-400: 189 60% 48%;
+    --brand-500: 189 70% 38%;
+    --brand-600: 189 84% 27%; /* primary brand #0B6E7D */
+    --brand-700: 189 80% 22%;
+    --brand-800: 189 70% 18%;
+    --brand-900: 189 65% 14%;
+ 
+    /* Neutral slate-like scale */
+    --n-50: 210 20% 98%;
+    --n-100: 210 16% 96%;
+    --n-200: 214 15% 91%;
+    --n-300: 213 13% 85%;
+    --n-400: 215 12% 72%;
+    --n-500: 215 12% 55%;
+    --n-600: 215 13% 40%;
+    --n-700: 216 18% 32%;
+    --n-800: 217 25% 24%;
+    --n-900: 220 26% 14%; /* ~ #0E2A32 */
+ 
+    /* Core surfaces */
+    --background: 202 27% 90%;   /* Light Blue Background #E0E8ED */
+    --foreground: 0 0% 20%;      /* Text Dark #333333 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 20%;
+
+    /* Primary (Light Blue for actions), Dark Blue for sidebar */
+    --primary: 195 86% 64%;      /* #56CCF2 */
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 195 86% 72%;
+    --primary-dark: 208 51% 21%; /* #1A364F */
+
+    /* Success/semantic */
+    --success: 145 63% 49%;      /* #2ECC71 */
+    --success-foreground: 0 0% 100%;
+    --success-light: 145 63% 60%;
+
+    /* Secondary surfaces */
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 0 0% 20%;
+
+    --muted: 210 16% 96%;
+    --muted-foreground: 0 0% 51%; /* #828282 */
+
+    /* Accent */
+    --accent: 195 86% 64%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 195 86% 72%;
+
+    --destructive: 0 79% 63%;    /* #EB5757 */
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 28 87% 62%;       /* #F2994A */
+    --warning-foreground: 0 0% 100%;
+
+    --border: 0 0% 88%;          /* #E0E0E0 */
+    --input: 210 16% 96%;
+    --ring: var(--primary);
+
+    --radius: 0.625rem; /* 10px */
+
+    /* Fonts */
+    --font-heading: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --font-body: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+ 
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    --gradient-success: linear-gradient(135deg, hsl(var(--success)), hsl(var(--success-light)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-light)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-light)) 50%, hsl(var(--accent)) 100%);
+    
+    /* Shadows */
+    --shadow-elegant: 0 10px 25px -5px hsl(var(--primary) / 0.1), 0 4px 10px -2px hsl(var(--primary) / 0.05);
+    --shadow-card: 0 8px 24px rgba(16, 24, 32, 0.08);
+    --shadow-accent: 0 0 30px hsl(var(--accent) / 0.3);
+ 
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+ 
+    /* Sidebar (Dark Blue) */
+    --sidebar-background: 208 51% 21%;          /* #1A364F */
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 195 86% 64%;             /* #56CCF2 active */
+    --sidebar-primary-foreground: 208 51% 21%;  /* Dark text on active */
+    --sidebar-accent: 208 36% 26%;              /* hover/pressed */
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 208 36% 26%;
+    --sidebar-ring: 195 86% 64%;
+  }
+
+  .dark {
+    /* Dark Premium — deep slate with teal accents */
+    --background: 210 22% 10%;
+    --foreground: 210 20% 92%;
+ 
+    --card: 210 22% 14%;
+    --card-foreground: 210 20% 92%;
+ 
+    --popover: 210 22% 14%;
+    --popover-foreground: 210 20% 92%;
+ 
+    --primary: 189 70% 45%;
+    --primary-foreground: 210 22% 10%;
+    --primary-light: 189 70% 55%;
+    --primary-dark: 189 70% 35%;
+ 
+    --success: 150 63% 50%;
+    --success-foreground: 210 22% 10%;
+    --success-light: 150 63% 62%;
+ 
+    --secondary: 210 20% 16%;
+    --secondary-foreground: 210 18% 85%;
+ 
+    --muted: 210 16% 20%;
+    --muted-foreground: 210 12% 70%;
+ 
+    --accent: 196 55% 55%;
+    --accent-foreground: 210 22% 10%;
+    --accent-light: 196 55% 65%;
+ 
+    --destructive: 0 65% 60%;
+    --destructive-foreground: 210 22% 10%;
+ 
+    --warning: 40 100% 55%;
+    --warning-foreground: 210 22% 10%;
+ 
+    --border: 210 16% 26%;
+    --input: 210 16% 18%;
+    --ring: 189 70% 45%;
+ 
+    --sidebar-background: 210 22% 12%;
+    --sidebar-foreground: 210 20% 88%;
+    --sidebar-primary: 189 70% 45%;
+    --sidebar-primary-foreground: 210 22% 10%;
+    --sidebar-accent: 210 16% 20%;
+    --sidebar-accent-foreground: 210 20% 88%;
+    --sidebar-border: 210 16% 24%;
+    --sidebar-ring: 189 70% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  /* Accessible focus ring */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Brand selection color */
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+}
+
+@layer components {
+  /* Fade up animation for cards and list items */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 560ms cubic-bezier(.2,.9,.2,1) both;
+  }
+
+  /* Custom Scrollbar for Sidebar */
+  .sidebar-content-scroll {
+    scrollbar-width: thin; /* "auto" or "thin" */
+    scrollbar-color: hsl(var(--sidebar-background)) hsl(var(--sidebar-background)); /* thumb and track color */
+  }
+
+  /* Webkit browsers (Chrome, Safari) */
+  .sidebar-content-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .sidebar-content-scroll::-webkit-scrollbar-track {
+    background: hsl(var(--sidebar-background));
+  }
+
+  .sidebar-content-scroll::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--sidebar-background));
+    border-radius: 20px;
+    border: 2px solid hsl(var(--sidebar-background));
+  }
+  /* Staggered fade-in for lists */
+  .stagger-fade > * {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeUp 420ms cubic-bezier(.2,.9,.2,1) forwards;
+  }
+  
+  .stagger-fade > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger-fade > *:nth-child(2) { animation-delay: 50ms; }
+  .stagger-fade > *:nth-child(3) { animation-delay: 100ms; }
+  .stagger-fade > *:nth-child(4) { animation-delay: 150ms; }
+  .stagger-fade > *:nth-child(5) { animation-delay: 200ms; }
+  .stagger-fade > *:nth-child(6) { animation-delay: 250ms; }
+  .stagger-fade > *:nth-child(7) { animation-delay: 300ms; }
+  .stagger-fade > *:nth-child(8) { animation-delay: 350ms; }
+  .stagger-fade > *:nth-child(9) { animation-delay: 400ms; }
+  .stagger-fade > *:nth-child(10) { animation-delay: 450ms; }
+
+  /* Subtle shimmer for loading placeholders */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .shimmer {
+    background-image: linear-gradient(90deg, rgba(14,122,88,0.03) 0%, rgba(14,122,88,0.08) 50%, rgba(14,122,88,0.03) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  /* Sparkline stroke animation */
+  @keyframes dash {
+    to { stroke-dashoffset: 0; }
+  }
+  .sparkline path {
+    stroke-dasharray: 1000; /* large value to cover path length */
+    stroke-dashoffset: 1000;
+    animation: dash 900ms ease-out forwards;
+  }
+
+  /* Pulse animation for notifications and highlights */
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(14, 122, 88, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(14, 122, 88, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(14, 122, 88, 0); }
+  }
+  .animate-pulse-green {
+    animation: pulse 2s infinite;
+  }
+
+  /* Smooth scale animation for buttons and cards */
+  @keyframes scaleIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .animate-scale-in {
+    animation: scaleIn 300ms cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  /* Hover effects for cards */
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Slide-in animation for modals and drawers */
+  @keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  .animate-slide-in-right {
+    animation: slideInRight 350ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes slideInLeft {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  .animate-slide-in-left {
+    animation: slideInLeft 350ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+}
